@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Design Kata — Practice Engineering Design</title>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app">
+    <!-- Header -->
+    <header class="header">
+      <h1 class="logo">Design Kata</h1>
+      <p class="tagline">Sharpen your design skills, one challenge at a time</p>
+    </header>
+
+    <!-- Home Screen -->
+    <section id="home-screen" class="screen active">
+      <div class="domain-picker">
+        <h2>Pick a domain</h2>
+        <div class="domain-cards">
+          <button class="domain-card" data-domain="software">
+            <span class="domain-icon">🖥</span>
+            <span class="domain-name">Software System Design</span>
+            <span class="domain-desc">Distributed systems, APIs, infrastructure</span>
+          </button>
+          <button class="domain-card" data-domain="electronics">
+            <span class="domain-icon">⚡</span>
+            <span class="domain-name">Electronic System Design</span>
+            <span class="domain-desc">Circuits, embedded systems, signal processing</span>
+          </button>
+          <button class="domain-card" data-domain="engineering">
+            <span class="domain-icon">⚙</span>
+            <span class="domain-name">General Engineering Design</span>
+            <span class="domain-desc">Mechatronics, energy systems, robotics</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="difficulty-picker hidden" id="difficulty-picker">
+        <h2>Select difficulty</h2>
+        <div class="difficulty-buttons">
+          <button class="diff-btn" data-difficulty="easy">Easy</button>
+          <button class="diff-btn" data-difficulty="medium">Medium</button>
+          <button class="diff-btn" data-difficulty="hard">Hard</button>
+          <button class="diff-btn diff-random" data-difficulty="random">Random</button>
+        </div>
+      </div>
+
+      <!-- History -->
+      <div class="history-section" id="history-section">
+        <h2>Your Progress</h2>
+        <div class="stats-row" id="stats-row"></div>
+        <div class="history-list" id="history-list">
+          <p class="empty-state">No challenges completed yet. Pick a domain above to start!</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Challenge Screen -->
+    <section id="challenge-screen" class="screen">
+      <button class="back-btn" id="back-btn">&larr; Back</button>
+
+      <div class="challenge-header">
+        <div class="challenge-meta">
+          <span class="badge domain-badge" id="ch-domain"></span>
+          <span class="badge diff-badge" id="ch-difficulty"></span>
+        </div>
+        <h2 class="challenge-title" id="ch-title"></h2>
+        <p class="challenge-desc" id="ch-description"></p>
+      </div>
+
+      <div class="challenge-constraints">
+        <h3>Constraints</h3>
+        <ul id="ch-constraints"></ul>
+      </div>
+
+      <!-- Timer -->
+      <div class="timer-section">
+        <div class="timer-display" id="timer-display">00:00</div>
+        <div class="timer-controls">
+          <button id="timer-start" class="timer-btn">Start Timer</button>
+          <button id="timer-pause" class="timer-btn hidden">Pause</button>
+          <button id="timer-reset" class="timer-btn hidden">Reset</button>
+        </div>
+      </div>
+
+      <!-- Workspace -->
+      <div class="workspace">
+        <h3>Your Design</h3>
+        <textarea id="user-solution" placeholder="Describe your design here...&#10;&#10;Think about:&#10;• High-level architecture / block diagram&#10;• Key components and their roles&#10;• Data flow between components&#10;• Key decisions and why&#10;• Tradeoffs you considered"></textarea>
+      </div>
+
+      <!-- Hints -->
+      <div class="hints-section">
+        <button class="reveal-btn" id="hints-toggle">Show Hints</button>
+        <div class="hints-content hidden" id="hints-content">
+          <ul id="ch-hints"></ul>
+        </div>
+      </div>
+
+      <!-- Reference Solution -->
+      <div class="solution-section">
+        <button class="reveal-btn reveal-solution" id="solution-toggle">Reveal Reference Solution</button>
+        <div class="solution-content hidden" id="solution-content">
+          <div class="solution-summary" id="sol-summary"></div>
+
+          <div class="diagram-section hidden" id="sol-diagram-section">
+            <h4>Architecture Diagram</h4>
+            <pre class="ascii-diagram" id="sol-diagram"></pre>
+          </div>
+
+          <h4>Components</h4>
+          <div class="solution-details" id="sol-components"></div>
+
+          <h4>Key Decisions</h4>
+          <div class="solution-details" id="sol-decisions"></div>
+
+          <h4>Tradeoffs</h4>
+          <div class="solution-details" id="sol-tradeoffs"></div>
+        </div>
+      </div>
+
+      <!-- Complete Button -->
+      <div class="complete-section">
+        <button class="complete-btn" id="complete-btn">Mark as Completed</button>
+      </div>
+    </section>
+  </div>
+
+  <script src="challenges.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
